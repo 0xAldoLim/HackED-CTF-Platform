@@ -38,7 +38,7 @@ The database ships with the project at `src/HackEdCTF.Web/HackEdCTF.Web/HackEdCT
 
 - **"Cannot open database ... the login failed"**: LocalDB may still point at a copy of the database in another folder. Stop IIS Express, run `sqllocaldb stop MSSQLLocalDB`, then in SQL Server Object Explorer detach the old `HackEdDB` entry (do not delete the `.mdf` file) and attach the one from this repository's `App_Data` folder.
 - **Build errors after switching folders**: delete the `.vs`, `bin` and `obj` folders next to the solution and project, then rebuild.
-- **Challenges are missing**: run `database/repair/repair_challenge_schema.sql`, `database/schema/challenges_schema.sql` and `database/seed-data/challenges_seed.sql` against the database. They only add missing tables and sample challenges and are safe to run more than once.
+- **Challenges are missing**: run the repair and seed scripts listed in [database/README.md](database/README.md). They only add what is missing and are safe to run more than once.
 
 ## Project structure
 
@@ -47,8 +47,7 @@ The database ships with the project at `src/HackEdCTF.Web/HackEdCTF.Web/HackEdCT
 | `src/HackEdCTF.Web/HackEdCTF.Web/HackEdCTF.Web/` | The web application: pages, styles and `Web.config` |
 | `.../Challenges`, `.../Training`, `.../Blog`, `.../Member`, `.../Admin` | Pages for each area of the site |
 | `.../App_Data/` | The LocalDB database |
-| `database/` | Schema, seed and repair scripts |
-| `assets/` | Icons, images and wireframes |
+| `database/` | Schema, seed and repair scripts ([details](database/README.md)) |
 
 ## Team
 
